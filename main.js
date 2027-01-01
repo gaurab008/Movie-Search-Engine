@@ -39,25 +39,31 @@ function displayMovies(movies){
         const movieCard = document.createElement("movieDetails");
         movieCard.classList.add("movie-card");
         
+        const poster = document.createElement("img");
+        poster.src = movie.Poster !== "N/A"
+        ? movie.Poster : "https://placehold.co/200x300?text=No+Poster";
+        poster.alt = `${movie.Title}poster`;
+        
+        const title = document.createElement("h2");
+        title.textContent = movie.Title;
+        
+        const year = document.createElement("p");
+        year.textContent = `Year: ${movie.year}`;
+        
+        const overview = document.createElement("p");
+        overview.textContent ="Click the movie to view more information.";
+        
+        movieCard.appendChild(poster);
+        movieCard.appendChild(title);
+        movieCard.appendChild(year);
+        movieCard.appendChild(overview);
+        
+        movieVisuals.appendChild(movieCard);
     });
-    const poster = document.createElement("img");
-    poster.src = movie.Poster !== "N/A"
-      ? movie.Poster : "https://placehold.co/200x300?text=No+Poster";
-    poster.alt = `${movie.Title}poster`;
-
-    const title = document.createElement("h2");
-    title.textContent = movie.Title;
-
-    const year = document.createElement("p");
-    year.textContent = `Year: ${movie.year}`;
-
-    const overview = document.createElement("p");
-    overview.textContent ="Click the movie to view more information.";
-
-    movieCard.appendChild(poster);
-    movieCard.appendChild(title);
-    movieCard.appendChild(year);
-    movieCard.appendChild(overview);
-
-    movieVisuals.appendChild(movieCard);
 }
+
+input.addEventListener("keypress",function(event){
+    if(event.key === "Enter"){
+        searchMovies();
+    }
+})
