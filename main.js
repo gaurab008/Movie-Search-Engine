@@ -14,4 +14,21 @@ async function searchMovies() {
         errorMessage.textContent = "Please enter a movie name.";
         return;
     }
+    try {
+        const response = await fetch(
+            `https://www.omdbapi.com/?s=${movieName}&apikey=${API_KEY}`
+        );
+    }
+    catch(error){
+        console.log(error);
+    }
+    if(!response.ok){
+        throw new Error("Failed to fetch movie data");
+    }
+    const data = await response.json();
+
+    if(data.Response === "False"){
+        errorMessage.textContent = data.Error;
+        return;
+    }
 }
