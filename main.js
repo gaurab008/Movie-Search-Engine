@@ -2,7 +2,7 @@ const input = document.getElementById("searchBox");
 const button = document.getElementById("searchButton");
 const movieVisuals = document.getElementById("movieVisuals");
 const errorMessage = document.getElementById("errorMessage");
-const API_Key = "238348c4";
+const API_KEY = "238348c4";
 button.addEventListener('click', searchMovies);
 
 async function searchMovies() {
@@ -18,17 +18,46 @@ async function searchMovies() {
         const response = await fetch(
             `https://www.omdbapi.com/?s=${movieName}&apikey=${API_KEY}`
         );
+        if(!response.ok){
+            throw new Error("Failed to fetch movie data");
+        }
+        const data = await response.json();
+    
+        if(data.Response === "False"){
+            errorMessage.textContent = data.Error;
+            return;
+        }
+        displayMovies(data.Search)
     }
     catch(error){
-        console.log(error);
+        errorMessage.textContent ="Something went wrong. please try again";
+        console.log("Error:",error);
     }
-    if(!response.ok){
-        throw new Error("Failed to fetch movie data");
-    }
-    const data = await response.json();
+}
+function displayMovies(movies){
+    movies.forEach(movie => {
+        const movieCard = document.createElement("movieDetails");
+        movieCard.classList.add("movie-card");
+        
+    });
+    const poster = document.createElement("img");
+    poster.src = movie.Poster !== "N/A"
+      ? movie.Poster : "https://placehold.co/200x300?text=No+Poster";
+    poster.alt = `${movie.Title}poster`;
 
-    if(data.Response === "False"){
-        errorMessage.textContent = data.Error;
-        return;
-    }
+    const title = document.createElement("h2");
+    title.textContent = movie.Title;
+
+    const year = document.createElement("p");
+    year.textContent = `Year: ${movie.year}`;
+
+    const overview = document.createElement("p");
+    overview.textContent ="Click the movie to view more information.";
+
+    movieCard.appendChild(poster);
+    movieCard.appendChild(title);
+    movieCard.appendChild(year);
+    movieCard.appendChild(overview);
+
+    movieVisuals.appendChild(movieCard);
 }
