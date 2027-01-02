@@ -48,10 +48,10 @@ function displayMovies(movies){
         title.textContent = movie.Title;
         
         const year = document.createElement("p");
-        year.textContent = `Year: ${movie.year}`;
+        year.textContent = `Year: ${movie.Year}`;
         
         const overview = document.createElement("p");
-        overview.textContent ="Click the movie to view more information.";
+        overview.textContent =``;
         
         movieCard.appendChild(poster);
         movieCard.appendChild(title);
@@ -59,6 +59,32 @@ function displayMovies(movies){
         movieCard.appendChild(overview);
         
         movieVisuals.appendChild(movieCard);
+        // console.log(movie);
+
+        fetch(`https://www.omdbapi.com/?i=${movie.imdbID}&plot=short&apikey=${API_KEY}`)
+
+        .then(response => response.json())
+
+        .then(details =>{
+            if(details.Response === 'True'){
+                overview.textContent = details.Plot;
+            }
+            else {
+
+                overview.textContent = "Overview unavailable.";
+
+            }
+
+        })
+
+        .catch(error => {
+
+            overview.textContent = "Could not load movie overview.";
+
+            console.error(error);
+
+        });
+
     });
 }
 
